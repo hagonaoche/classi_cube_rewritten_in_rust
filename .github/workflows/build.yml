@@ -1,0 +1,32 @@
+name: Build Android libclassicube.so
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain with ARM64 Android target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk
+
+      - name: Build libclassicube.so for arm64-v8a
+        run: cargo ndk -t arm64-v8a -o ./jniLibs build --release
+
+      - name: Upload compiled libclassicube.so
+        uses: actions/upload-artifact@v4
+        with:
+          name: libclassicube-arm64-v8a
+          path: jniLibs/arm64-v8a/libclassicube.so
+          if-no-files-found: error
