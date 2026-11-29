@@ -1,0 +1,18 @@
+[package]
+name = "classicube"
+version = "1.4.0"
+edition = "2021"
+description = "Rust port of ClassiCube core engine, custom blocks, and GLES2 shaders for Android"
+
+[lib]
+name = "classicube"
+crate-type = ["cdylib"]
+
+[dependencies]
+# Zero external dependencies required for core JNI & OpenGL ES compilation on Android Termux
+
+[profile.release]
+opt-level = "z"     # Optimize for tiny APK size
+lto = true          # Link-time optimization
+codegen-units = 1
+strip = true        # Strip debug symbols from libclassicube.so
